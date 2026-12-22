@@ -578,6 +578,30 @@ html.premium .me{box-shadow:var(--pix),0 0 0 5px var(--gold)}
 .cttr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0c0812;gap:14px}.cttr canvas{width:min(100vw,calc(80vh*1.333));image-rendering:pixelated}.cttr p{font:700 1.8rem/1 var(--px);color:#ffe0a0;margin:0}
 .ctneed{margin:0 0 10px}#ctMap{image-rendering:pixelated}
 .ctq{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 3px 12px}.ctq button{min-height:52px;padding:7px 6px 6px;background:var(--panel2,#241d48);border:0;border-top:5px solid var(--c);box-shadow:0 0 0 3px var(--edge);color:inherit;font:700 1.05rem/1 var(--px);text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:4px}.ctq button b{font-weight:700}.ctq button small{color:var(--c);font:inherit;font-size:.9rem;letter-spacing:.05em}.ctq button.on{background:#3b3180;box-shadow:0 0 0 3px var(--gold)}.ctq button:focus-visible{outline:3px solid #fff}
+/* ---------- v44: открытие разделов, навигация, отклик ---------- */
+.tabs button.lock{color:#5d558a}.tabs button.lock .ic{color:#3d3768!important}
+.tdot{position:absolute;left:calc(50% + 13px);top:7px;width:9px;height:9px;background:var(--red);box-shadow:0 0 0 2px var(--deck)}.tdot.nw,.sdot.nw{background:var(--gold)}
+.tdot.nw{animation:ndot 1.1s steps(2) infinite}@keyframes ndot{50%{transform:scale(.55)}}
+.subs[hidden]{display:none}
+.subs.er{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+.subs.el{-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(270deg,#000 calc(100% - 34px),transparent)}
+.subs.el.er{-webkit-mask-image:linear-gradient(90deg,transparent,#000 34px calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,transparent,#000 34px calc(100% - 34px),transparent)}
+button.obj{width:100%;min-height:44px;text-align:left;margin-bottom:8px}button.obj>span{flex:1}button.obj::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border:solid var(--gold);border-width:3px 3px 0 0;transform:rotate(45deg)}button.obj:active{transform:translateX(3px)}
+.act.solo{grid-column:1/-1}
+.act.off{--c:#1f1b3a;color:#7d75a4;box-shadow:var(--pix)}.act.off .ic{color:#5a5284!important}.act.off .at span{color:#756d9c}
+.act.new b::after{content:"новое";margin-left:8px;padding:1px 6px 2px;background:var(--gold);color:#241703;font:600 .95rem/1 var(--px)}
+.act.puls{animation:puls .6s steps(6) 3}@keyframes puls{50%{box-shadow:0 0 0 3px var(--edge),0 0 0 7px var(--gold)}}
+.nope{animation:nope .36s steps(6)}@keyframes nope{20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
+.money.nope,.pips.nope{filter:hue-rotate(-40deg) saturate(2)}
+.dfx{position:fixed;z-index:15;pointer-events:none;font:700 1.55rem/1 var(--px);white-space:nowrap;text-shadow:0 3px 0 #0b0817,2px 0 0 #0b0817,-2px 0 0 #0b0817,0 -2px 0 #0b0817;animation:dfx 1.4s steps(18) both}
+.dfx.up{color:#9bf08a}.dfx.dn{color:#ff8a78}@keyframes dfx{0%{opacity:0;transform:translateY(26px)}18%{opacity:1;transform:translateY(10px)}75%{opacity:1;transform:translateY(4px)}100%{opacity:0;transform:translateY(-10px)}}
+.pips .ic.used{animation:used .6s steps(6)}@keyframes used{0%{color:#fff;transform:scale(1.9)}40%{color:#ffd84a}100%{transform:none}}
+.pips.fill .ic.on{animation:bump .5s ease-out}
+.opn{position:fixed;z-index:19;left:50%;bottom:calc(74px + var(--sab));transform:translateX(-50%);width:max-content;max-width:min(92vw,430px);background:var(--gold);color:#241703;padding:9px 18px 11px 14px;display:flex;gap:12px;align-items:center;text-align:left;box-shadow:var(--pix),inset 0 3px 0 #ffe39a,inset 0 -4px 0 #b57f1c;animation:toast .22s steps(5)}
+.opn .ic{font-size:27px;flex:none}.opn small{display:block;font:600 1.02rem/1 var(--px);opacity:.75}.opn b{display:block;font:700 1.36rem/1.08 var(--px);margin-top:2px}
+@media(prefers-reduced-motion:reduce){.dfx{animation-duration:1.4s!important}}
+.dateline:has(.gemb[hidden]){justify-content:flex-start}
+.dfx{background:#0b0817e6;padding:2px 7px 4px;box-shadow:var(--pix)}
 </style>
 
 <div class="app" id="app">
@@ -1969,7 +1993,7 @@ const TABS=[['here','Район','lamp'],['city','Город','map'],['gang','Б
 const SUB={},SBM=k=>'<!--s:'+k+'-->';
 /* разделы, над которыми стоит сцена; на остальных место отдано содержимому */
 const SUBSC=['here.do','home.room','hero.pow'];
-function subsOf(t){
+function subsAll(t){
   if(ctAway()){if(t==='here')return [['do','Город'],['team','Команда']];if(t==='home')return [['room','Гостиница']]}
   if(t==='here')return [['do','Дела'],['pl','Места'],['goal','Цели']];
   if(t==='city')return [['map','Карта'],['area','Районы'],['gangs','Банды']].concat(isMafia('you')?[['maf','Мафии']]:[],[['loan','Кредиты']],S.gang?[['ct','Поезда']]:[]);
@@ -1982,7 +2006,7 @@ function subCur(t){const L=subsOf(t);return L.some(x=>x[0]===SUB[t])?SUB[t]:L[0]
 function goSub(t,k){S.tab=t;SUB[t]=k;render()}
 /* отметка на разделе: там что-то ждёт решения */
 function subDot(k){if(k==='gang.emp'||k==='city.maf')return mafDot(k);if(k==='city.ct')return ctCan()&&!Object.keys(S.ct.c).length;if(k==='city.loan')return (S.loans||[]).length>0||(S.lends||[]).some(l=>l.late);if(k==='here.goal')return S.goals.length>0&&S.goals.every(g=>g.done);if(k==='hero.ach')return !!(S.ach&&S.ach.nw);if(k==='hero.ties')return !S.hero.ch&&S.day>2;if(k==='gang.ties')return !!(S.gang&&!S.gang.mafia&&mafiaReq().every(x=>x[1]))||!!(S.plot&&S.plot.ready);return false}
-function subNav(){const t=S.tab,c=subCur(t),n=$('#subs'),h=subsOf(t).map(x=>'<button data-s="'+x[0]+'"'+(x[0]===c?' class="on" aria-current="true"':'')+'><span>'+x[1]+(subDot(t+'.'+x[0])?'<i class="sdot"></i>':'')+'</span></button>').join('');
+function subNav(){const t=S.tab,c=subCur(t),n=$('#subs'),h=subsOf(t).map(x=>'<button data-s="'+x[0]+'"'+(x[0]===c?' class="on" aria-current="true"':'')+'><span>'+x[1]+(subDot(t+'.'+x[0])?'<i class="sdot"></i>':opNew(t+'.'+x[0])?'<i class="sdot nw"></i>':'')+'</span></button>').join('');
   $('#world').classList.toggle('bare',!SUBSC.includes(t+'.'+c));$('#world').dataset.sub=c;
   if(n._h!==h){n._h=h;n.innerHTML=h;n.querySelectorAll('button').forEach(b=>b.onclick=()=>{SND.play('click');SUB[t]=b.dataset.s;render()});const on=n.querySelector('.on');if(on&&n.scrollWidth>n.clientWidth)n.scrollLeft=on.offsetLeft-(n.clientWidth-on.offsetWidth)/2}}
 /* страница собирается целиком, а показывается только выбранный раздел */
@@ -1994,6 +2018,97 @@ function fltPick(h){const p=h.split(/<!--f:([^>]*?)-->/);if(p.length<4)return h;
   return p[0]+'<div class="flt" data-fl="'+id+'">'+G.map(g=>'<button data-f="'+g[0]+'"'+(g[0]===c?' class="on" aria-pressed="true"':'')+'>'+g[1]+'</button>').join('')+'</div>'+G.find(g=>g[0]===c)[2]+tail}
 function fltBind(P){P.querySelectorAll('.flt').forEach(n=>{const on=n.querySelector('.on');if(n.scrollWidth>n.clientWidth)n.scrollLeft=on.offsetLeft-(n.clientWidth-on.offsetWidth)/2;n.querySelectorAll('button').forEach(b=>b.onclick=()=>{SND.play('click');FLT[n.dataset.fl]=b.dataset.f;render();$('#world').scrollTop=0;P.scrollTop=0})})}
 const SUBNO={'gang.pals':'Знакомых пока нет. Гуляй по району и говори с людьми, дружба копится.','gang.sq':'Пока не с кем. Познакомься с людьми в банде через задания.','gang.gym':'В зале пусто. Набери бойцов.','gang.ties':'Союзов пока нет.'};
+/* ---------- v44: разделы открываются постепенно, навигация и отклик на действия ----------
+   S.op = {ключ: день открытия, 0 если уже видели}, S.op.all = открыто всё (старые сохранения).
+   Ключи: t.вкладка, вкладка.раздел, a.действие, p.приложение телефона, x.прочее.
+   Чего нет в OPN, то открыто всегда. Новый раздел с условием = строка в OPN. */
+const opPal=()=>S.npcs.some(n=>!n.gang&&(n.fr||0)>0),opGd=()=>S.gang?S.day-(S.op.gd||S.day):0,opIn=()=>!!(S.gang||S.member);
+const OPN={
+ 't.home':['Дом',()=>S.day>=2,'завтра'],
+ 't.city':['Город',()=>S.day>=3||S.ment||opIn(),'на третий день'],
+ 't.gang':['Банда',()=>opIn()||followers().length||S.rep>=25||S.day>=5,'когда о тебе заговорят: авторитет 25'],
+ 'here.pl':['Места',()=>S.day>=2],
+ 'here.goal':['Цели',()=>S.day>=3],
+ 'city.gangs':['Банды',()=>opIn()||S.rep>=40||S.day>=5],
+ 'city.area':['Районы',()=>opIn()||S.day>=8],
+ 'city.loan':['Кредиты',()=>S.day>=9||(S.loans||[]).length||(S.lends||[]).length||isMafia('you')],
+ 'city.ct':['Поезда',()=>S.gang&&(owned().length>=4||S.gang.mafia||(typeof ctAway==='function'&&ctAway()))],
+ 'home.gar':['Гараж',()=>S.ride||S.money>=200||S.day>=10],
+ 'home.mv':['Переезд',()=>S.home.lvl>0||S.money>=400||S.day>=12],
+ 'hero.ach':['Слава',()=>S.day>=3],
+ 'hero.ties':['Связи',()=>S.day>=4],
+ 'hero.way':['Путь',()=>opIn()||S.rep>=25||S.day>=5],
+ 'hero.log':['Журнал',()=>S.day>=5],
+ 'gang.pals':['Знакомые',()=>opPal()||S.day>=8],
+ 'gang.sq':['Спарринг',()=>S.member&&!S.member.tr],
+ 'gang.grow':['Рост',()=>S.member&&!S.member.tr],
+ 'gang.gym':['Зал',()=>S.gang&&opGd()>=1],
+ 'gang.safe':['Общак',()=>S.gang&&(opGd()>=1||S.gang.safe>0||owned().length)],
+ 'gang.base':['Базы',()=>S.gang&&(owned().length||S.gang.base&&S.gang.base.lvl||opGd()>=5)],
+ 'gang.ties':['Союзы',()=>S.gang&&(owned().length>=2||S.plot||opGd()>=7)],
+ 'a.work':['Подработка',()=>S.day>=2],
+ 'a.seek':['Искать людей',()=>S.rep>=20||S.day>=3],
+ 'a.form':['Собрать банду',()=>followers().length||S.rep>=100||S.day>=14],
+ 'a.week':['Неделя тренировок',()=>S.day>=6],
+ 'p.rank':['Рейтинг',()=>opIn()||S.rep>=25||S.day>=4],
+ 'p.net':['Интернет',()=>S.day>=3],
+ 'x.gems':['Алмазы',()=>S.day>=4||S.gang]};
+const opOk=k=>!S||!S.started||!S.op||!!S.op.all||k in S.op||!OPN[k];
+const opNew=k=>!!(S.op&&S.op[k]>0&&S.day-S.op[k]<3);
+const opSeen=k=>{if(S.op&&S.op[k])S.op[k]=0};
+let opQ=[];
+function opSync(){if(!S||!S.started)return;const first=!S.op;
+  if(first)S.op=S.day>1||S.gang||S.member?{all:1}:{};
+  if(S.op.all)return;
+  if(S.gang){if(!S.op.gd)S.op.gd=S.day}else delete S.op.gd;
+  for(const k in OPN){if(k in S.op)continue;let ok=false;try{ok=!!OPN[k][1]()}catch(e){ok=true}
+    /* игра сама привела сюда: значит, раздел уже нужен */
+    if(!ok&&(k==='t.'+S.tab||(SUB[S.tab]&&k===S.tab+'.'+SUB[S.tab]))){S.op[k]=0;continue}
+    if(ok){S.op[k]=first?0:S.day;if(!first)opQ.push(k)}}
+  opSeen('t.'+S.tab);opSeen(S.tab+'.'+subCur(S.tab))}
+const subsOf=t=>{const L=subsAll(t),V=L.filter(x=>opOk(t+'.'+x[0]));return V.length?V:L.slice(0,1)};
+const opWhere=k=>{const [a,b]=k.split('.');return a==='t'?[b,null]:a==='a'?['here','do']:a==='p'||a==='x'?null:[a,b]};
+/* лента «Открылось»: одна на всё, что появилось сразу */
+function opShow(){if(!opQ.length||!M.hidden||SCN.on()||$('#help')||$('#opn'))return;
+  const L=opQ.filter(k=>{if(k[0]==='p')return false;const w=opWhere(k);return !w||opOk('t.'+w[0])&&(k[0]==='t'||k[0]==='a'||subsAll(w[0]).some(x=>x[0]===w[1]))}).sort((a,b)=>(b[0]==='t')-(a[0]==='t'));opQ=[];
+  if(!L.length)return;closeTip();const T=L[0],w=opWhere(T),n=L.map(k=>OPN[k][0]),tb=w&&TABS.find(t=>t[0]===w[0]);
+  const el=document.createElement('button');el.id='opn';el.className='opn';el.innerHTML=I(T[0]==='a'?AIC[T.slice(2)]||'star':tb?tb[2]:'star','currentColor')+'<span><small>Открылось</small><b>'+n.slice(0,3).join(', ')+(n.length>3?' и ещё '+(n.length-3):'')+'</b></span>';
+  const bye=()=>{clearTimeout(el.t);el.remove()};el.t=setTimeout(bye,4600);el.onclick=()=>{bye();if(!w||!M.hidden)return;if(T[0]==='a'){goSub('here','do');actPulse(T.slice(2))}else if(w[1])goSub(w[0],w[1]);else{S.tab=w[0];render()}};
+  document.body.appendChild(el);setTimeout(()=>$('#world').addEventListener('scroll',bye,{once:true,passive:true}),500);const W=$('#mainWrap').getBoundingClientRect();if(W.height>150&&W.bottom>200&&W.bottom<innerHeight){el.style.bottom='auto';el.style.top=(W.bottom-el.offsetHeight-12)+'px';el.style.left=(W.left+W.width/2)+'px'}SND.play('level')}
+/* закрытая вкладка: коротко, когда откроется */
+function tabTap(b){const t=b.dataset.t;if(!opOk('t.'+t)){SND.play('click');nope(b);toast('«'+OPN['t.'+t][0]+'» откроется '+OPN['t.'+t][2]);return}
+  SND.play('click');if(S.tab===t)delete SUB[t];S.tab=t;render()}
+function tabMarks(){document.querySelectorAll('#tabs button').forEach(b=>{const t=b.dataset.t,ok=opOk('t.'+t);b.classList.toggle('lock',!ok);b.toggleAttribute('aria-disabled',!ok);
+  const L=ok?subsOf(t):[],red=t!==S.tab&&L.some(x=>subDot(t+'.'+x[0])),nw=ok&&(opNew('t.'+t)||(t!==S.tab&&L.some(x=>opNew(t+'.'+x[0]))));
+  let d=b.querySelector('.tdot');const c=red?'tdot':nw?'tdot nw':'';if(!c){if(d)d.remove()}else{if(!d){d=document.createElement('i');b.appendChild(d)}d.className=c}})
+  const n=$('#subs');n.hidden=subsOf(S.tab).length<2;subEdge()}
+/* край полосы разделов тает, если дальше есть ещё */
+function subEdge(){const n=$('#subs');n.classList.toggle('er',n.scrollLeft+n.clientWidth<n.scrollWidth-3);n.classList.toggle('el',n.scrollLeft>3)}
+/* ---- строка «что дальше» ведёт на место ---- */
+const HGO=[[/Молнии кончились|Дальше в школьный день/,'a:rest'],[/уроки/,'a:lesson'],[/^Гуляй/,'a:walk'],[/^Вступи/,'city','gangs'],[/первый микрорайон/,'city','map'],[/флажок|Собери отряд/,'gang','sum'],[/на охрану/,'gang','men'],[/бизнес/,'a:bizopen'],[/Испытательный|До поста/,'gang','sum']];
+function hintGo(t){const g=HGO.find(x=>x[0].test(t));if(!g)return;SND.play('click');if(g[2])goSub(g[1],g[2]);else actPulse(g[1].slice(2))}
+function actPulse(id){const b=$('#pane [data-a="'+id+'"]');if(!b)return;b.scrollIntoView({block:'center',behavior:CALM?'auto':'smooth'});b.classList.remove('puls');void b.offsetWidth;b.classList.add('puls');setTimeout(()=>b.classList.remove('puls'),1900)}
+/* ---- отклик: почему нельзя ---- */
+function nope(el){el.classList.remove('nope');void el.offsetWidth;el.classList.add('nope');setTimeout(()=>el.classList.remove('nope'),420)}
+function actTap(b){const id=b.dataset.a;opSeen('a.'+id);if(!b.classList.contains('off')){ACT[id]();return}
+  nope(b);SND.play('miss');const c=+b.dataset.c||0;if(c>S.energy){nope($('#hEn'));toast(S.energy?'Нужно две молнии, осталась одна':'Молнии кончились. Закончи день, утром будут новые');actPulse('rest');return}
+  const s=b.querySelector('.at span');toast(s?'Пока нельзя: '+s.textContent:'Пока нельзя')}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.btn:disabled');if(!b)return;nope(b);const m=/([\d\s\u00a0\u2009]+)¥/.exec(b.textContent);if(m&&S&&S.money<+m[1].replace(/\D/g,'')&&M.hidden){nope($('.money'));SND.play('miss')}},true);
+/* одинокая кнопка в ряду занимает его целиком */
+function actFit(P){P.querySelectorAll('.acts').forEach(g=>{let p=null;for(const b of g.children){b.classList.remove('solo');if(b.classList.contains('wide')){if(p)p.classList.add('solo');p=null}else p=p?null:b}if(p)p.classList.add('solo')})}
+/* ---- отклик: что изменилось. Числа поднимаются к своим местам, когда окно закрыто ---- */
+let fxB=null;
+function hudFx(){if(!S.started)return;const n={s:S,m:S.money,r:S.rep,p:power(S.hero),e:S.energy,h:S.hp,d:S.day,g:S.gang?S.gang.safe:null};
+  if(!fxB||fxB.s!==S){fxB=n;return}if(!M.hidden||SCN.on())return;const b=fxB;fxB=n;let good=0;
+  const chip=(sel,v,suf,i)=>{if(!v)return;const t=$(sel);if(!t)return;const r=t.getBoundingClientRect();if(!r.width)return;const e=document.createElement('span');e.className='dfx '+(v>0?'up':'dn');e.textContent=(v>0?'+':'\u2212')+fmtS(Math.abs(v))+(suf||'');document.body.appendChild(e);const w=e.offsetWidth;e.style.left=cl(r.left+r.width/2-w/2,6,innerWidth-w-6)+'px';e.style.top=(r.bottom+4)+'px';e.style.animationDelay=(i||0)*90+'ms';setTimeout(()=>e.remove(),1700)};
+  chip('#hMoney',n.m-b.m,' ¥',0);chip('#hRep',n.r-b.r,'',1);chip('#hPow',n.p-b.p,'',2);if(b.g!=null&&n.g!=null)chip('#hSafe',n.g-b.g,' ¥',2);if(n.d===b.d||n.h<b.h)chip('#hHpB',n.h-b.h,'',3);
+  if(n.r>b.r)bump($('#hRep'));if(n.h<b.h)nope($('#hHpB'));
+  if(n.d===b.d&&n.e<b.e){const L=$('#hEn').querySelectorAll('i');for(let i=n.e;i<b.e&&i<L.length;i++)L[i].classList.add('used')}
+  if(n.d>b.d)$('#hEn').classList.add('fill'),setTimeout(()=>$('#hEn').classList.remove('fill'),700);
+  /* герой на экране тоже отвечает */
+  good=n.p>b.p?'p':n.m>b.m?'m':n.r>b.r?'r':0;if(CALM||$('#world').classList.contains('bare'))return;const a=main.actors[0];if(!a||!a.hero)return;
+  if(good){a.pose='win2';main.burst(a.x,a.y-46,good==='p'?['#ff8a78','#ffe08a']:good==='m'?['#ffd05a','#fff4d6']:['#f2bd45','#ff6a55'],14,1);setTimeout(()=>{a.pose=null},900)}
+  else if(n.h<b.h){a.flash=8;main.shake=4}}
 function shell(){
   $('#app').innerHTML='<header class="hud"><button class="me" id="meb" aria-label="Герой"><canvas class="face" id="face"></canvas></button><div class="who"><b id="hName"></b><span class="rank" id="hRank"></span></div><button class="phbtn" id="phb" aria-label="Телефон"><i></i><span class="badge" id="phBadge" hidden></span></button>'+
   '<div class="vit"><div class="hpb" role="img" id="hHpB"><i class="gh" id="hHpG"></i><i id="hHp"></i><span id="hHpT"></span></div><div class="pips" id="hEn"></div></div></header>'+
@@ -2001,7 +2116,7 @@ function shell(){
   '<div class="world" id="world"><nav class="subs" id="subs" aria-label="Разделы"></nav><div class="left"><div class="stagewrap" id="mainWrap"><canvas id="mainCv"></canvas><div class="toplab"><button class="datetag" id="hDate"></button><div class="tag" id="mainTag"></div></div><div class="powtag"><small>СИЛА</small><span id="hPow"></span></div></div></div><main id="pane" class="pane"></main></div>'+
   '<nav class="tabs" id="tabs">'+TABS.map(t=>'<button data-t="'+t[0]+'">'+I(t[2])+'<span>'+t[1]+'</span></button>').join('')+'</nav>';
   main=new Stage($('#mainCv'),$('#mainWrap'),{vw:158,bot:109,minH:78});stages.add(main);
-  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{SND.play('click');if(S.tab===b.dataset.t)delete SUB[S.tab];S.tab=b.dataset.t;render()});
+  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>tabTap(b));$('#subs').addEventListener('scroll',subEdge,{passive:true});
   $('#meb').onclick=()=>goSub('hero','pow');
   $('#phb').onclick=()=>phone('home');$('#hGems').onclick=()=>fighterShop();$('#hDate').onclick=()=>phone('cal');
 }
@@ -2044,12 +2159,12 @@ const gcol=id=>id==='you'?S.gang.color:GANGS[id].color;
 /* короткая запись больших чисел и подгонка строки с деньгами под ширину экрана */
 function fmtS(n){n=Math.round(n||0);const a=Math.abs(n),f=(d,k)=>(Math.trunc(n/d*k)/k).toString().replace('.',',');return a<1e5?fmtN(n):a<1e6?f(1e3,1)+'\u2009тыс':a<1e9?f(1e6,a<1e8?100:1)+'\u2009млн':f(1e9,100)+'\u2009млрд'}
 function fitStrip(){const d=document.querySelector('.dateline');if(!d||!d.clientWidth)return;d.classList.remove('t1','t2','t3','t4');for(const c of ['t1','t2','t3','t4']){if(d.scrollWidth<=d.clientWidth)return;d.classList.add(c)}}
-addEventListener('resize',fitStrip);if(document.fonts)document.fonts.ready.then(fitStrip);
+addEventListener('resize',()=>{fitStrip();if($('#subs'))subEdge()});if(document.fonts)document.fonts.ready.then(fitStrip);
 function hud(){
   const h=S.hero,mh=maxHP(h),r=rankIdx(),d=today();
   const tt=myTitles();$('#hName').textContent=h.name;$('#hRank').textContent=S.member?myRole()+', «'+GANGS[S.member.g].name+'»':(tt.length?tt[0]+(tt.length>1?' +'+(tt.length-1):''):RANKS[r].name)+(S.gang?', «'+S.gang.name+'»':'');
   if(hud.m!=null&&hud.m!==S.money){bump($('#hMoney'));if(S.money>hud.m)SND.play('coin')}hud.m=S.money;const pw=power(h);if(hud.p!=null&&pw>hud.p)bump($('#hPow'));hud.p=pw;
-  gemsDaily();flushWait();$('#hGems').innerHTML=icz('💎 '+gems());$('#hMoney').textContent=fmtS(S.money);$('#hSafe').innerHTML=S.gang?'<span class="sl">общак </span><span class="si">'+I('bag')+'</span>'+fmtS(S.gang.safe)+' ¥':'';$('#hPow').textContent=pw;$('#hRep').textContent=fmtS(S.rep);
+  gemsDaily();flushWait();$('#hGems').hidden=!opOk('x.gems');$('#hGems').innerHTML=icz('💎 '+gems());$('#hMoney').textContent=fmtS(S.money);$('#hSafe').innerHTML=S.gang?'<span class="sl">общак </span><span class="si">'+I('bag')+'</span>'+fmtS(S.gang.safe)+' ¥':'';$('#hPow').textContent=pw;$('#hRep').textContent=fmtS(S.rep);
   const w=(S.hp/mh*100)+'%',hb=$('#hHp');hb.style.width=w;$('#hHpG').style.width=w;hb.className=S.hp<mh*.25?'lo':S.hp<mh*.5?'md':'';$('#hHpT').textContent=S.hp+' / '+mh;$('#hHpB').setAttribute('aria-label','Здоровье '+S.hp+' из '+mh);
   const me=Math.max(maxEnergy(),S.energy);$('#hEn').innerHTML=me>6?I('bolt').replace('class="ic"','class="ic on"')+'<b>'+S.energy+'/'+maxEnergy()+'</b>':Array.from({length:me},(_,i)=>'<i class="ic'+(i<S.energy?' on':'')+'">'+I('bolt').replace(/^<i[^>]*>|<\/i>$/g,'')+'</i>').join('');$('#hEn').setAttribute('aria-label','Энергия '+S.energy);
   $('#hGang').innerHTML=S.gang?I('fist')+fmtS(gangPower()):S.member?I('flag')+S.member.merit:'';$('#hGang').title=S.gang?'Сила банды':'Заслуги';fitStrip();
@@ -2062,14 +2177,16 @@ function hud(){
   else{const o=S.dist[D().id].owner;$('#mainTag').innerHTML='<span class="dot" style="background:'+(o?esc(gcol(o)):'#777')+'"></span><span>'+esc(D().name)+'<span style="color:var(--dim)">, '+(o?'«'+esc(gname(o))+'»':'ничей')+'</span></span>'}
 }
 const years=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'год':a>=2&&a<=4&&(b<12||b>14)?'года':'лет'};
-function render(){normalize();checkGoals();achCheck();hud();sceneMain();pane();ctBind($('#pane'));save()}
+function render(){normalize();opSync();checkGoals();achCheck();hud();sceneMain();pane();tabMarks();hudFx();opShow();ctBind($('#pane'));save()}
 
 const AIC={ment:'shoe',kdel:'crew',kadv:'star',wk1:'star',lesson:'book',train:'dumb',work:'bag',walk:'shoe',task:'swords',coup:'crown',leave:'door',seek:'lens',form:'flag',recruit:'crew',levy:'crew',join:'hand',war:'swords',claim:'flag',hold:'shield',racket:'coin',school:'book',bizopen:'cup',post:'flag',rest:'moon',week:'cal',flag:'flag',graid:'swords',orec:'crew',osq:'swords',drill:'dumb',mafia:'crown',gdon:'coin',grec:'crew',mraid:'swords',scout:'crew',sqtrain:'dumb',sqraid:'swords',divraid:'swords',gwar:'flag',pclaim:'star',squad:'crew'};
 const E1='<e1>',E2='<e2>';
 function act(id,title,sub,ok,cls=''){sub=String(sub||'');const c=sub.includes(E2)?2:sub.includes(E1)?1:0;sub=sub.replace(E1,'').replace(E2,'').replace(/^[\s·,]+|[\s·,]+$/g,'');
-  return '<button class="act '+cls+'" data-a="'+id+'"'+(ok?'':' disabled')+'>'+I(AIC[id]||(/^fwar/.test(id)?'swords':'star'))+'<span class="at"><b>'+title+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</span>'+(c?'<i class="en" aria-label="энергия '+c+'">'+I('bolt').repeat(c)+'</i>':'')+'</button>'}
+  if(!opOk('a.'+id))return '';
+  return '<button class="act '+cls+(ok?'':' off')+(opNew('a.'+id)?' new':'')+'" data-a="'+id+'" data-c="'+c+'"'+(ok?'':' aria-disabled="true"')+'>'+I(AIC[id]||(/^fwar/.test(id)?'swords':'star'))+'<span class="at"><b>'+title+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</span>'+(c?'<i class="en" aria-label="энергия '+c+'">'+I('bolt').repeat(c)+'</i>':'')+'</button>'}
 /* одна строка: что делать дальше */
 function hint(){
+  if(S.energy<1&&!w1Ready())return 'Молнии кончились. Закончи день';
   if(schoolDay(today())&&S.flags.lesson!==S.day&&S.day<=12)return 'Сегодня школа. Сходи на уроки';
   if(S.member&&S.member.tr)return 'Испытательный срок: дел '+Math.min(S.member.tr.n,KNEED)+' из '+KNEED+', осталось дней '+Math.max(0,S.member.tr.until-S.day);
   if(S.member){const n=nextStep();return n&&n.need&&S.member.merit<n.need?'До поста «'+n.to+'» ещё '+(n.need-S.member.merit)+' '+plur(n.need-S.member.merit,'заслуга','заслуги','заслуг'):''}
@@ -2086,7 +2203,7 @@ function herePane(){
   if(ctAway())return ctHere();
   const d=D(),ds=S.dist[d.id],e=S.energy;let h=SBM('do');
   const hi=S.day<=70||!S.hint6?(w1Ready()?'':hint())||w1Hint():'';
-  h+='<section>'+(hi?'<p class="obj" style="margin-bottom:12px">'+I('flag','currentColor')+'<span>'+hi+'</span></p>':'')+'<div class="acts">';
+  h+='<section>'+(hi?'<button class="obj">'+I('flag','currentColor')+'<span>'+hi+'</span></button>':'')+'<div class="acts">';
   const w1r=w1Ready();if(w1r)h+=act('wk1',W1N[S.w1.st],W1S[S.w1.st]+(S.w1.st?'':', без траты молний'),true,'hot wide');
   if(schoolDay(today())&&S.flags.lesson!==S.day)h+=act('lesson','Уроки в школе','учёба '+studyVal()+' из 100'+E1,e>=1,w1r?'wide':'hot wide');
   h+=act('walk','Гулять',E1,e>=1);
@@ -2106,7 +2223,7 @@ function herePane(){
     if(perk('biz'))h+=act('bizopen','Открыть бизнес',S.biz.length+' из '+perk('biz'),S.biz.length<perk('biz'));
     if(perk('posts')&&!ds.post)h+=act('post','Опорный пункт',postPrice()+' ¥',postsCount()<perk('posts')&&gcan(postPrice()));
   }
-  h+=act('rest','Закончить день',today().getDay()===0&&S.gang?'воскресный сход банды':'',true,'calm'+(e<1?' wide':''));
+  h+=act('rest','Закончить день',today().getDay()===0&&S.gang?'воскресный сход банды':'',true,e<1?'hot wide':'calm');
   h+=act('week','Неделя тренировок','пропустить 7 дней',true);
   if(S.member)h+=act('leave','Уйти из банды',S.member.tr?'новичка держать не станут':'миром, за деньги или через круг',true);
   h+='</div></section>';
@@ -2406,7 +2523,7 @@ function intro(){
 }
 
 let lastTab=null;
-const TABTIP={city:'Нажми на квартал, чтобы узнать, чей он. Воевать можно только с соседями своих.',gang:'Разделы сверху: бойцы, базы, общак и союзы по отдельности.',home:'Вещи для дома ускоряют тренировки.',hero:'Сила складывается из четырёх характеристик. Удар важнее всего.'};
+const TABTIP={city:'Нажми на квартал, чтобы узнать, чей он. Воевать можно только с соседями своих.',home:'Вещи для дома ускоряют тренировки.',hero:'Сила складывается из четырёх характеристик. Удар важнее всего.'};
 function pane(){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
   const lk=S.tab+'.'+subCur(S.tab);if(lk!==lastTab){const nt=!lastTab||lastTab.split('.')[0]!==S.tab;const pp=$('#pane');pp.classList.remove('swap');void pp.offsetWidth;pp.classList.add('swap');lastTab=lk;closeTip();pp.scrollTop=0;$('#world').scrollTop=0;if(nt&&TABTIP[S.tab]&&S.started&&M.hidden)setTimeout(()=>{if(M.hidden&&TABTIP[S.tab])tipOnce('t_'+S.tab,TABTIP[S.tab])},700);setTimeout(()=>pp.classList.remove('swap'),500)}
@@ -2417,7 +2534,7 @@ function pane(){
   else h+=heroPane();
   P.innerHTML=icz(subPick(h));gymMount(P);fltBind(P);achBind(P);
   P.querySelectorAll('[data-sq]').forEach(c=>{const f=S.member&&S.member.sq&&S.member.sq[+c.dataset.sq];if(f)portrait(c,lookOf(f))});
-  P.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>ACT[b.dataset.a]());
+  P.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>actTap(b));actFit(P);{const o=P.querySelector('button.obj');if(o)o.onclick=()=>hintGo(o.textContent)}
   P.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{S.loc=b.dataset.go;tick('move');log('Ты пришёл в «'+D().name+'» ('+areaOf(D()).name+').');goSub('here','do')});
   bindPor(P);
   P.querySelectorAll('[data-p]').forEach(c=>{const f=c.dataset.p==='hero'?S.hero:S.crew.find(x=>x.id===c.dataset.p);if(f)portrait(c,lookOf(f))});
@@ -2453,7 +2570,7 @@ function pane(){
   const rl=$('#rules');if(rl)rl.onclick=()=>openHelp('base');bindSnd(P);
   const sb=$('#slots');if(sb)sb.onclick=()=>slots();
   const ev=$('#endv');if(ev)ev.onclick=()=>ending();
-  const rs=$('#reset');if(rs)rs.onclick=()=>ask('Начать заново?','Игра в слоте '+SLOT+' будет потеряна'+(SLOT===1?', в облаке тоже':'')+'. Другие слоты не тронем.',[['Да, с нуля',()=>{S=fresh();S.renamed3=1;lastRank=0;close();render();intro()}],['Отмена',close]]);
+  const oa=$('#opall');if(oa)oa.onclick=()=>{S.op.all=1;opQ=[];toast('Все разделы открыты');render()};const rs=$('#reset');if(rs)rs.onclick=()=>ask('Начать заново?','Игра в слоте '+SLOT+' будет потеряна'+(SLOT===1?', в облаке тоже':'')+'. Другие слоты не тронем.',[['Да, с нуля',()=>{S=fresh();S.renamed3=1;lastRank=0;close();render();intro()}],['Отмена',close]]);
 }
 /* ---------- v37: достижения и зал славы ----------
    S.ach={v,got:{id:день},p:{счётчики и рекорды},ls:{последние итоги года},q:[ещё не показанные],nw:новых}
@@ -2558,7 +2675,7 @@ function heroPane(){
   h+=SBM('way')+'<div class="card"><h3>Путь наверх <small>и привилегии званий</small></h3><ol class="ladder">'+RANKS.map((x,i)=>'<li class="'+(i<r?'done':i===r?'cur':'')+'"><b>'+x.name+'</b><span>'+x.cond+'</span>'+(x.perks?'<span style="color:var(--gold)">'+esc(x.perks)+'</span>':'')+'</li>').join('')+'</ol></div>';
   h+=SBM('log')+'<div class="card"><h3>Хроника банды</h3><ul class="log">'+(S.chron.length?S.chron.map(c=>'<li><em>'+dateOf(c.d).toLocaleDateString('ru')+'</em>'+esc(c.t)+'</li>').join(''):'<li>Пока тихо. Великие истории ещё впереди.</li>')+'</ul></div>';
   h+='<div class="card"><h3>Журнал</h3><ul class="log">'+S.log.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>';
-  h+=SBM('set')+'<div class="card setl"><h3>Игра</h3><button class="btn" id="rules">Правила</button>'+(S.ended?'<button class="btn" id="endv">🎬 Концовка</button>':'')+'<button class="btn" id="slots">💾 Слоты сохранения</button><button class="btn" id="reset">Начать заново</button></div>';
+  h+=SBM('set')+'<div class="card setl"><h3>Игра</h3><button class="btn" id="rules">Правила</button>'+(S.op&&!S.op.all&&Object.keys(OPN).some(k=>!opOk(k))?'<button class="btn" id="opall">Открыть все разделы сразу</button>':'')+''+(S.ended?'<button class="btn" id="endv">🎬 Концовка</button>':'')+'<button class="btn" id="slots">💾 Слоты сохранения</button><button class="btn" id="reset">Начать заново</button></div>';
   return h;
 }
 function bindPor(root){root.querySelectorAll('[data-kn]').forEach(c=>{const f=S.member&&[kPal(),kRiv(),kBoss()].find(x=>x&&x.id===c.dataset.kn);if(f)portrait(c,lookOf(f))});root.querySelectorAll('[data-np]').forEach(c=>{const id=c.dataset.np;const f=id==='hero'?S.hero:(S.npcs.find(x=>x.id===id)||Object.values(S.gangs).map(g=>g.leader).find(x=>x.id===id)||Object.values(S.gangs).flatMap(g=>g.ret||[]).find(x=>x.id===id));if(f)portrait(c,lookOf(f))});
@@ -4187,7 +4304,7 @@ function phone(view,arg){
   let h='',back='home';
   if(view==='home'){
     const apps=[['msgs','Сообщения','✉','#59b8ff',un],['cal','Календарь','▦','#ffc857'],['rank','Рейтинг','★','#ff5a3c'],['net','Интернет','🌐','#74e08a'],['rules','Справка','📖','#cfc2ff'],['music','Музыка',I('note'),'#8fe8f0'],['cloud','Облако','☁','#8aa6bf'],['film','Интро','▶','#ff6fb0']];
-    h='<div class="ph-h">Синдзаки-Мобайл</div><div class="apps">'+apps.map(a=>'<button class="app-i" data-v="'+a[0]+'"><i style="color:'+a[3]+'">'+a[2]+'</i>'+a[1]+(a[4]?'<span class="badge">'+a[4]+'</span>':'')+'</button>').join('')+'</div><p class="note" style="margin-top:auto">Цели дня: '+S.goals.filter(g=>g.done).length+' из '+S.goals.length+', '+S.hero.age+' '+years(S.hero.age)+', '+SEASN[seasonOf(d)]+'</p>';back=null;
+    h='<div class="ph-h">Синдзаки-Мобайл</div><div class="apps">'+apps.filter(a=>opOk('p.'+a[0])).map(a=>'<button class="app-i" data-v="'+a[0]+'"><i style="color:'+a[3]+'">'+a[2]+'</i>'+a[1]+(a[4]?'<span class="badge">'+a[4]+'</span>':'')+'</button>').join('')+'</div><p class="note" style="margin-top:auto">Цели дня: '+S.goals.filter(g=>g.done).length+' из '+S.goals.length+', '+S.hero.age+' '+years(S.hero.age)+', '+SEASN[seasonOf(d)]+'</p>';back=null;
   }else if(view==='msgs'){
     h=phList();
   }else if(view==='chat'){
@@ -4813,7 +4930,7 @@ function heroCard(){const f=S.hero;
 /* алмазы */
 const gems=()=>S.gems||0;
 function giveGems(n,why){S.gems=gems()+n;if(why)toast('+'+n+' 💎 '+why);save();if(main)render()}
-function gemsDaily(){const d=new Date().toISOString().slice(0,10);if(!S.started||S.gemDate===d)return;const first=!S.gemDate;S.gemDate=d;S.gems=gems()+(first?20:2);setTimeout(()=>toast(first?'+20 💎 подарок на старт':'+2 💎 за вход сегодня'),600)}
+function gemsDaily(){const d=new Date().toISOString().slice(0,10);if(!S.started||S.gemDate===d)return;const first=!S.gemDate;S.gemDate=d;S.gems=gems()+(first?20:2);if(opOk('x.gems')&&S.op)setTimeout(()=>toast(first?'+20 💎 подарок на старт':'+2 💎 за вход сегодня'),600)}
 const EXCL=[
   {id:'kairo',name:'Кайро Вейл',nick:'Сталь',trait:'wall',trait2:'tough',k:{hp:1.35,atk:.9},look:{coat:true,j:'#3b4a5c',hc:'#b9b9c9',h:1,scar:true,band:null},gems:900,desc:'Стоит как стена. Огромная выносливость.'},
   {id:'velda',name:'Вельда Рэйн',nick:'Искра',sex:'f',trait:'flash',trait2:'cold',k:{spd:1.4,hp:.9},look:{long:1,j:'#5a2a6e',hc:'#c23b2e',h:2,band:'#ece4d2'},gems:900,desc:'Самая быстрая на улицах. Уворот и криты.'},
