@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Перенос сохранения, Shinzaki Streets</title>
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+body{margin:0;background:#12121f;color:#ece6d8;font:17px/1.5 system-ui,sans-serif}
+main{max-width:30rem;margin:auto;padding:2rem 1.2rem}
+h1{font-size:1.6rem;line-height:1.2}h2{font-size:1.15rem;margin-top:2.2rem}
+button,select,label.f,a.go{display:block;box-sizing:border-box;width:100%;margin:.7rem 0;padding:.9rem;border:2px solid #d9a441;background:#1d1d33;color:inherit;font:inherit;text-align:center;text-decoration:none}
+label.f,a.go{background:#c8321f;border-color:#c8321f}
+label.f:focus-within,button:focus-visible,a:focus-visible{outline:3px solid #fff}
+input{position:absolute;opacity:0;width:1px}
+#msg{min-height:1.5em;font-weight:600}
+</style>
+<main>
+<h1>Перенос сохранения</h1>
+<label for="slot">Слот на этом устройстве</label>
+<select id="slot"></select>
+<h2>Загрузить</h2>
+<p>Выбери файл сохранения. Игра в выбранном слоте заменится.</p>
+<label class="f"><input type="file" id="file">Выбрать файл</label>
+<h2>Сохранить в файл</h2>
+<p>Пригодится, чтобы перейти на другой телефон.</p>
+<button id="exp">Скачать сохранение</button>
+<p id="msg" role="status"></p>
+<a class="go" href="./">Открыть игру</a>
+</main>
+<script>
+const $ = i => document.getElementById(i), key = n => 'sindzaki-v2' + (n > 1 ? '-s' + n : '');
+const read = n => { try { const o = JSON.parse(localStorage.getItem(key(n))); return o && o.v === 2 && o.started ? o : null } catch (e) { return null } };
+const name = o => (o.hero && o.hero.name || 'герой') + ', день ' + o.day;
+function draw() { const v = $('slot').value || '1'; $('slot').textContent = ''; for (let n = 1; n <= 3; n++) { const o = read(n), e = new Option('Слот ' + n + ': ' + (o ? name(o) : 'пусто'), n); $('slot').add(e) } $('slot').value = v }
+draw();
+$('file').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    let o = JSON.parse(await f.text()); if (o && typeof o.json === 'string') o = JSON.parse(o.json);
+    if (!o || o.v !== 2 || !o.hero || typeof o.day !== 'number') throw 0;
+    const n = $('slot').value, old = read(n);
+    if (old && !confirm('В слоте ' + n + ' уже есть игра (' + name(old) + '). Заменить?')) return;
+    localStorage.setItem(key(n), JSON.stringify(o)); localStorage.setItem('sindzaki-slot', n);
+    draw(); $('msg').textContent = 'Готово: ' + name(o) + '. Можно играть.';
+  } catch (x) { $('msg').textContent = 'Не получилось: это не файл сохранения или в браузере нет места.' }
+  finally { e.target.value = '' }
+};
+$('exp').onclick = () => {
+  const n = $('slot').value, o = read(n); if (!o) { $('msg').textContent = 'В этом слоте пусто.'; return }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(o)], { type: 'application/json' }));
+  a.download = 'shinzaki-save-' + n + '.json'; a.click(); $('msg').textContent = 'Файл скачан.';
+};
+</script>
+</html>
